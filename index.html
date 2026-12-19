@@ -25,6 +25,74 @@ const tracks=[
 {id:'git',name:'Git & GitHub',emoji:'🐙',desc:'Save versions of code and work with repositories.',level:'Beginner',lessons:['Git and GitHub explained','Install and configure Git','Create a repository','git init','git status','git add','git commit','Commit messages','git log','Branches','Switch branches','Merge branches','Resolve conflicts','Remote repositories','git push','git pull','Clone a project','README files','GitHub Pages','Safe collaboration']},
 {id:'web',name:'Web & App Basics',emoji:'🚀',desc:'Understand browsers, APIs, files and how apps work.',level:'Beginner',lessons:['How the web works','Browser and server','HTTP and HTTPS','URLs and domains','Frontend vs backend','What is an API','JSON data','Fetch API','Local storage','Cookies overview','Responsive apps','Debugging with DevTools','Console and errors','Accessibility','Performance basics','Security basics','Deploy a website','Environment variables','PWA overview','Plan your first project']}
 ];
+
+const lessonTopics=['What this language does','First program','Variables','Data types','Operators','Conditions','Loops','Functions','Parameters and returns','Lists and arrays','Maps and dictionaries','Working with text','Handling errors','Reading files','Using libraries','Organising projects','Classes and objects','Clean code','Testing and debugging','Build a mini project'];
+const newLanguageSpecs=[
+['java','Java','☕','Desktop, Android and server applications.','https://docs.oracle.com/en/java/','class Main { public static void main(String[] args) { System.out.println("Hello!"); } }'],
+['c','C','🔧','Systems programming and embedded software.','https://en.cppreference.com/w/c','#include <stdio.h>\nint main(void) { printf("Hello!\\\\n"); return 0; }'],
+['cpp','C++','⚙️','Performance-focused software and games.','https://en.cppreference.com/w/','#include <iostream>\nint main() { std::cout << "Hello!\\\\n"; }'],
+['csharp','C#','🟣','.NET apps, games and backend services.','https://learn.microsoft.com/dotnet/csharp/','using System;\nConsole.WriteLine("Hello!");'],
+['go','Go','🐹','Fast command-line tools and cloud servers.','https://go.dev/doc/','package main\nimport "fmt"\nfunc main() { fmt.Println("Hello!") }'],
+['rust','Rust','🦀','Safe systems programming.','https://doc.rust-lang.org/book/','fn main() { println!("Hello!"); }'],
+['php','PHP','🐘','Dynamic websites and server-side apps.','https://www.php.net/manual/en/','<?php echo "Hello!";'],
+['sql','SQL','🗄️','Query and organise database information.','https://www.postgresql.org/docs/','SELECT name, score FROM students WHERE score >= 80;'],
+['ruby','Ruby','💎','Expressive scripts and web apps.','https://www.ruby-lang.org/en/documentation/','puts "Hello!"'],
+['kotlin','Kotlin','🟪','Android and multiplatform apps.','https://kotlinlang.org/docs/home.html','fun main() { println("Hello!") }'],
+['swift','Swift','🍎','Apps for Apple platforms.','https://www.swift.org/documentation/','print("Hello!")'],
+['dart','Dart','🎯','The language used by Flutter apps.','https://dart.dev/guides','void main() { print("Hello!"); }'],
+['bash','Bash','⌨️','Command-line automation.','https://www.gnu.org/software/bash/manual/','#!/usr/bin/env bash\necho "Hello!"'],
+['r','R','📊','Statistics and data analysis.','https://cran.r-project.org/manuals.html','print("Hello!")'],
+['lua','Lua','🌙','Lightweight scripting for games and tools.','https://www.lua.org/manual/','print("Hello!")'],
+['scala','Scala','🔴','Functional and object-oriented JVM apps.','https://docs.scala-lang.org/','object Main extends App { println("Hello!") }'],
+['perl','Perl','🐪','Text processing and automation.','https://perldoc.perl.org/','print "Hello!\\\\n";'],
+['solidity','Solidity','♦️','Smart contracts for Ethereum.','https://docs.soliditylang.org/','// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\ncontract Hello { string public message = "Hello"; }']
+];
+for(const [id,name,emoji,desc,source,hello] of newLanguageSpecs){
+  tracks.push({id,name,emoji,desc,level:'Beginner → Intermediate',lessons:lessonTopics.slice()});
+}
+const lessonExplanations=[
+'Learn what this language is designed to do, where it runs, and the kinds of projects developers build with it.',
+'A first program is a small experiment. Write one instruction, run it, read the output, and change one thing to see what happens.',
+'A variable gives a name to a value. Use clear names and understand whether the value can be changed later.',
+'Types describe the kind of information a value contains, such as text, whole numbers, decimals or true/false values.',
+'Operators calculate values and compare them. Learn arithmetic, comparison and logical operators, and check the order in which expressions run.',
+'Conditions let a program choose a path. Test the condition carefully and make sure each branch does the right job.',
+'Loops repeat instructions. Use a counted loop for a known number of repetitions and a condition loop when you need to wait for something to change.',
+'Functions package instructions into reusable tasks. Keep each function focused and give it a clear name.',
+'Parameters are the inputs a function receives. Return values send results back to the code that called the function.',
+'Arrays and lists store ordered collections. Learn how to add, remove, read and loop over items.',
+'Maps, dictionaries and objects store values using keys. They are useful for records, settings and structured data.',
+'Strings store text. Learn to join, search, format and transform text while watching out for spaces and special characters.',
+'Handle expected errors clearly. Give helpful messages and avoid hiding every error with an empty handler.',
+'Files keep information after a program closes. Learn to read and write safely and handle missing files or permission problems.',
+'Libraries contain code written by other developers. Prefer trusted sources and add only dependencies your project needs.',
+'As projects grow, organise code into files and modules with clear responsibilities. Avoid copying the same code everywhere.',
+'Classes and objects group related data and behaviour. Use them when they make the program clearer, not just because they exist.',
+'Clean code uses descriptive names, consistent formatting and small functions so other people can understand it.',
+'Test normal inputs, unusual inputs and invalid inputs. Debug by reading the error, isolating the smallest failing example and changing one thing at a time.',
+'A mini project combines several ideas. Plan the steps, build one feature at a time, test it, and write down what you would improve.'
+];
+const profileSnippets={
+java:['System.out.println("Hello!");','String name = "Sam"; int score = 10;','if (score >= 10) System.out.println("Great!");','for (int i=1; i<=5; i++) System.out.println(i);','static int add(int a,int b) { return a+b; }','int[] scores = {80,95,72};','Map<String,Integer> points = new HashMap<>();','class Pet { String name; }','try { int n = Integer.parseInt("42"); } catch (NumberFormatException e) { }'],
+c:['printf("Hello!\\\\n");','int age = 8; float price = 12.5f;','if (score >= 10) puts("Great!");','for (int i=1; i<=5; i++) printf("%d\\\\n",i);','int add(int a,int b) { return a+b; }','int scores[] = {80,95,72};','char name[] = "Sam";','struct Point { int x; int y; };','FILE *f = fopen("notes.txt","r"); if (f) fclose(f);'],
+cpp:['std::cout << "Hello!";','std::string name = "Sam"; int score = 10;','if (score >= 10) std::cout << "Great!";','for (int i=1; i<=5; ++i) std::cout << i;','int add(int a,int b) { return a+b; }','std::vector<int> scores{80,95,72};','std::map<std::string,int> points;','class Pet { public: std::string name; };','try { throw std::runtime_error("Oops"); } catch (const std::exception& e) { }'],
+csharp:['Console.WriteLine("Hello!");','string name = "Sam"; int score = 10;','if (score >= 10) Console.WriteLine("Great!");','for (int i=1; i<=5; i++) Console.WriteLine(i);','int Add(int a,int b) => a+b;','int[] scores = {80,95,72};','var points = new Dictionary<string,int>();','class Pet { public string Name { get; set; } }','try { int n = int.Parse("42"); } catch (FormatException) { }'],
+go:['fmt.Println("Hello!")','name := "Sam"; score := 10','if score >= 10 { fmt.Println("Great!") }','for i:=1; i<=5; i++ { fmt.Println(i) }','func add(a int,b int) int { return a+b }','scores := []int{80,95,72}','points := map[string]int{"Sam":10}','type Pet struct { Name string }','n, err := strconv.Atoi("42"); if err != nil { fmt.Println(err) }'],
+rust:['println!("Hello!");','let name = "Sam"; let score: i32 = 10;','if score >= 10 { println!("Great!"); }','for i in 1..=5 { println!("{i}"); }','fn add(a:i32,b:i32)->i32 { a+b }','let scores = vec![80,95,72];','let mut points = HashMap::new();','struct Pet { name: String }','let n = "42".parse::<i32>();'],
+php:['echo "Hello!";','$name = "Sam"; $score = 10;','if ($score >= 10) echo "Great!";','for ($i=1; $i<=5; $i++) echo $i;','function add($a,$b) { return $a+$b; }','$scores = [80,95,72];','$person = ["name"=>"Sam","score"=>10];','class Pet { public function __construct(public string $name) {} }','try { $n = (int)"42"; } catch (Throwable $e) { }'],
+sql:['SELECT CURRENT_DATE;','CREATE TABLE students (id INTEGER, name TEXT, score INTEGER);','INSERT INTO students (name,score) VALUES (\\'Sam\\',90);','SELECT * FROM students WHERE score >= 80;','SELECT name FROM students ORDER BY score DESC;','UPDATE students SET score=95 WHERE name=\\'Sam\\';','SELECT COUNT(*) FROM students;','SELECT class_id, AVG(score) FROM students GROUP BY class_id;','BEGIN; UPDATE students SET score=score+1; COMMIT;'],
+ruby:['puts "Hello!"','name = "Sam"; score = 10','puts "Great!" if score >= 10','5.times { |i| puts i+1 }','def add(a,b); a+b; end','scores = [80,95,72]','person = {name: "Sam", score: 10}','class Pet; attr_reader :name; def initialize(name); @name=name; end; end','begin; n=Integer("42"); rescue ArgumentError; puts "Try again"; end'],
+kotlin:['println("Hello!")','val name = "Sam"; var score = 10','if (score >= 10) println("Great!")','for (i in 1..5) println(i)','fun add(a:Int,b:Int):Int = a+b','val scores = listOf(80,95,72)','val points = mapOf("Sam" to 10)','data class Pet(val name:String)','val number = "42".toIntOrNull()'],
+swift:['print("Hello!")','let name = "Sam"; var score = 10','if score >= 10 { print("Great!") }','for i in 1...5 { print(i) }','func add(_ a:Int,_ b:Int)->Int { a+b }','let scores = [80,95,72]','let points = ["Sam":10]','struct Pet { let name:String }','let number = Int("42")'],
+dart:['print("Hello!");','final name = "Sam"; var score = 10;','if (score >= 10) print("Great!");','for (var i=1; i<=5; i++) print(i);','int add(int a,int b) => a+b;','final scores = [80,95,72];','final points = {"Sam":10};','class Pet { final String name; Pet(this.name); }','final number = int.tryParse("42");'],
+bash:['echo "Hello!"','name="Sam"; score=10','if [ "$score" -ge 10 ]; then echo "Great!"; fi','for i in 1 2 3 4 5; do echo "$i"; done','add() { echo $(($1+$2)); }','scores=(80 95 72); echo "$scores"','declare -A points; points[Sam]=10','for file in *.txt; do echo "$file"; done','set -euo pipefail'],
+r:['print("Hello!")','name <- "Sam"; score <- 10','if (score >= 10) print("Great!")','for (i in 1:5) print(i)','add <- function(a,b) a+b','scores <- c(80,95,72)','person <- list(name="Sam",score=10)','data <- data.frame(name=c("Ava","Sam"),score=c(92,85))','number <- as.numeric("42")'],
+lua:['print("Hello!")','local name = "Sam"; local score = 10','if score >= 10 then print("Great!") end','for i=1,5 do print(i) end','local function add(a,b) return a+b end','local scores = {80,95,72}','local person = {name="Sam",score=10}','local Pet = {}; Pet.__index = Pet','local number = tonumber("42")'],
+scala:['@main def hello() = println("Hello!")','val name = "Sam"; var score = 10','if score >= 10 then println("Great!")','for (i <- 1 to 5) println(i)','def add(a:Int,b:Int):Int = a+b','val scores = List(80,95,72)','val points = Map("Sam" -> 10)','case class Pet(name:String)','val number = "42".toIntOption'],
+perl:['print "Hello!\\\\n";','my $name="Sam"; my $score=10;','if ($score >= 10) { print "Great!"; }','for my $i (1..5) { print "$i\\\\n"; }','sub add { my ($a,$b)=@_; return $a+$b; }','my @scores=(80,95,72);','my %points=(Sam=>10);','my $text="hello"; $text =~ s/hello/hi/;','my $n="42"; if ($n =~ /^\\\\d+$/) { print "number"; }'],
+solidity:['pragma solidity ^0.8.20; contract Hello { string public message="Hello"; }','uint256 public score = 10;','function ready(uint n) public pure returns(bool) { return n>=10; }','for (uint i=0; i<5; i++) { total += i; }','function add(uint a,uint b) public pure returns(uint) { return a+b; }','uint[] public scores;','mapping(address => uint) public points;','event ScoreChanged(address indexed user,uint score);','require(msg.sender != address(0),"Bad address");','// Test contracts locally before deploying.']
+};
+
 const details={
 html:'HTML is the page structure. Browsers read elements and turn them into headings, buttons, images and more.',
 css:'CSS controls how HTML looks: colors, spacing, layout, fonts and animation.',
