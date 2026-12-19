@@ -212,7 +212,7 @@ kotlin:i=>'fun main() { val tasks = listOf("Plan", "Code", "Test"); tasks.forEac
 swift:i=>'let tasks = ["Plan", "Code", "Test"]\nfor task in tasks { print("Step '+(i+1)+': \\\\(task)") }',
 dart:i=>'void main() { final tasks = ["Plan", "Code", "Test"]; for (final task in tasks) { print("Step '+(i+1)+': $task"); } }',
 bash:i=>'#!/usr/bin/env bash\nfor task in Plan Code Test; do echo "Step '+(i+1)+': $task"; done',
-r:i=>'tasks <- c("Plan", "Code", "Test")\nfor (task in tasks) print(paste("Step '+(i+1)+":", task))",
+r:i=>'tasks <- c("Plan", "Code", "Test")\nfor (task in tasks) print(paste("Step '+(i+1)+':", task))',
 lua:i=>'local tasks = {"Plan", "Code", "Test"}\nfor _, task in ipairs(tasks) do print("Step '+(i+1)+': " .. task) end',
 scala:i=>'@main def practice'+i+'(): Unit = List("Plan", "Code", "Test").foreach(task => println("Step '+(i+1)+': " + task))',
 perl:i=>'use strict;\nuse warnings;\nmy @tasks = qw(Plan Code Test);\nfor my $task (@tasks) { print "Step '+(i+1)+': $task\\\\n"; }\n',
