@@ -202,7 +202,7 @@ web:i=>'async function loadExample() {\n  const response = await fetch("https://
 java:i=>'class Practice'+i+' { public static void main(String[] args) { for (String task : new String[]{"Plan","Code","Test"}) System.out.println("Step '+(i+1)+': " + task); } }',
 c:i=>'#include <stdio.h>\nint main(void) { const char *tasks[] = {"Plan","Code","Test"}; for (int i=0;i<3;i++) printf("Step '+(i+1)+': %s\\\\n", tasks[i]); return 0; }',
 cpp:i=>'#include <iostream>\n#include <vector>\nint main() { std::vector<std::string> tasks{"Plan","Code","Test"}; for (const auto& task : tasks) std::cout << "Step '+(i+1)+': " << task << "\\\\n"; }',
-csharp:i=>'using System;\nclass Practice'+i+' { static void Main() { string[] tasks = {"Plan","Code","Test"}; foreach (var task in tasks) Console.WriteLine("Step '+(i+1)+": " + task); } }',
+csharp:i=>'using System;\nclass Practice'+i+' { static void Main() { string[] tasks = {"Plan","Code","Test"}; foreach (var task in tasks) Console.WriteLine("Step '+(i+1)+': " + task); } }',
 go:i=>'package main\nimport "fmt"\nfunc main() { tasks := []string{"Plan","Code","Test"}; for _, task := range tasks { fmt.Println("Step '+(i+1)+':", task) } }',
 rust:i=>'fn main() { let tasks = ["Plan", "Code", "Test"]; for task in tasks { println!("Step '+(i+1)+': {task}"); } }',
 php:i=>'<?php\n$tasks = ["Plan", "Code", "Test"];\nforeach ($tasks as $task) { echo "Step '+(i+1)+': " . $task . PHP_EOL; }\n',
@@ -213,8 +213,8 @@ swift:i=>'let tasks = ["Plan", "Code", "Test"]\nfor task in tasks { print("Step 
 dart:i=>'void main() { final tasks = ["Plan", "Code", "Test"]; for (final task in tasks) { print("Step '+(i+1)+': $task"); } }',
 bash:i=>'#!/usr/bin/env bash\nfor task in Plan Code Test; do echo "Step '+(i+1)+': $task"; done',
 r:i=>'tasks <- c("Plan", "Code", "Test")\nfor (task in tasks) print(paste("Step '+(i+1)+":", task))",
-lua:i=>'local tasks = {"Plan", "Code", "Test"}\nfor _, task in ipairs(tasks) do print("Step '+(i+1)+": " .. task) end",
-scala:i=>'@main def practice'+i+'(): Unit = List("Plan", "Code", "Test").foreach(task => println("Step '+(i+1)+": " + task))",
+lua:i=>'local tasks = {"Plan", "Code", "Test"}\nfor _, task in ipairs(tasks) do print("Step '+(i+1)+': " .. task) end',
+scala:i=>'@main def practice'+i+'(): Unit = List("Plan", "Code", "Test").foreach(task => println("Step '+(i+1)+': " + task))',
 perl:i=>'use strict;\nuse warnings;\nmy @tasks = qw(Plan Code Test);\nfor my $task (@tasks) { print "Step '+(i+1)+': $task\\\\n"; }\n',
 solidity:i=>'// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\ncontract Practice'+i+' { string[] public tasks = ["Plan", "Code", "Test"]; function taskCount() public view returns (uint) { return tasks.length; } }'
 };
