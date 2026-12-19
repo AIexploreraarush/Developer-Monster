@@ -46,7 +46,8 @@ git:['git init','git status','git add .','git commit -m "Add first page"','git p
 web:['Browser → request → server → response → page','const data = { name: "Aarush", level: 1 };\nconsole.log(data.name);','localStorage.setItem("theme", "dark");','const response = await fetch("/api/items");\nconst items = await response.json();','https://example.com/about']
 };
 const $=s=>document.querySelector(s);const state={view:'home',track:null,lesson:0,query:'',noteTrack:'',noteLesson:0};
-function readStore(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(error){return {}}}\nconst saved=readStore('dm-progress');const notes=readStore('dm-notes');
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(error){return {}}}
+const saved=readStore('dm-progress');const notes=readStore('dm-notes');
 function persist(){localStorage.setItem('dm-progress',JSON.stringify(saved));localStorage.setItem('dm-notes',JSON.stringify(notes));}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function totalDone(){return Object.values(saved).filter(Boolean).length}
