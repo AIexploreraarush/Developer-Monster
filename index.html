@@ -306,7 +306,7 @@ function runHelper(mode){
  let heading='',body='',snippet='';
  if(mode==='concept'||(mode==='generate'&&/^(what is|explain|how does|difference between)/i.test(prompt))){heading='Concept explanation';body=explainConcept(prompt);$('#helperResult').innerHTML='<div class="tip"><strong>'+esc(heading)+'</strong><p>'+esc(body)+'</p></div>';return}
  if(mode==='generate'){
-  if(!prompt{$('#helperResult').innerHTML='<div class="tip">Type what you want to build first.</div>';return}
+  if(!prompt){$('#helperResult').innerHTML='<div class="tip">Type what you want to build first.</div>';return}
   const kind=/button/.test(q)?'button':/counter|count|click/.test(q)?'counter':/calculator|add two|math/.test(q)?'calculator':/to.?do|task list/.test(q)?'todo':/loop|repeat/.test(q)?'loop':'function';
   snippet=helperTemplates[lang]?.[kind]||lessonCode(track,({button:9,counter:19,calculator:4,todo:9,loop:6,function:7})[kind]||1);
   heading='Starter code for: '+prompt;
