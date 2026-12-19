@@ -333,7 +333,11 @@ const conceptGuide=[
 ];
 function explainConcept(prompt){
  const match=conceptGuide.find(x=>x[0].test(prompt));
- return match?match[1]:'Try asking about a specific idea such as variables, functions, loops, arrays, APIs, HTML, CSS, JavaScript, Python, React, SQL or debugging. I can explain the basics offline.';
+ if(match)return match[1];
+ const lower=prompt.toLowerCase();
+ const language=tracks.find(t=>t.name.length===1?new RegExp('\\\\b'+t.name+'\\\\b','i').test(prompt):lower.includes(t.name.toLowerCase())||lower.includes(t.id));
+ if(language)return language.name+' is used to '+language.desc.toLowerCase()+' Start with its first lesson, then practise the examples and read the official documentation linked in its lessons.';
+ return 'Try asking about a specific idea such as variables, functions, loops, arrays, APIs, HTML, CSS, JavaScript, Python, React, SQL or debugging. I can explain the basics offline.';
 }
 function runHelper(mode){
  const lang=$('#helperLanguage')?.value||'javascript',prompt=($('#question')?.value||'').trim(),code=($('#helperCode')?.value||'').trim(),q=prompt.toLowerCase(),track=tracks.find(t=>t.id===lang)||tracks[0];
