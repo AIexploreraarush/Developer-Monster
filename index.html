@@ -190,7 +190,12 @@ python:['print("Hello, world!")','name = "Sam"\nscore = 10','ready = score >= 10
 react:['function App() { return <h1>Hello, React!</h1>; }','function Greeting({ name }) { return <p>Hello, {name}</p>; }','const [count, setCount] = useState(0);','<button onClick={() => setCount(count + 1)}>Add</button>','items.map(item => <li key={item.id}>{item.name}</li>)','{isReady ? <p>Ready</p> : <p>Loading</p>}','function Card({ title, children }) { return <section><h2>{title}</h2>{children}</section>; }','const [name, setName] = useState("");','useEffect(() => { document.title = "My app"; }, []);','async function getItems() { const r = await fetch("/api/items"); return r.json(); }'],
 typescript:['const name: string = "Sam";','let score: number = 10;','type User = { name: string; active: boolean };','function add(a: number, b: number): number { return a + b; }','type Status = "ready" | "loading" | "error";','const scores: number[] = [80, 95, 72];','interface Pet { name: string; age?: number }','function first<T>(items: T[]): T | undefined { return items[0]; }','const button = document.querySelector<HTMLButtonElement>("button");','type Props = { title: string; count: number };']
 };
-function lessonCode(t,i){const p=webProfiles[t.id]||profileSnippets[t.id]||[];if(p.length)return p[i%p.length]+(i>=p.length?'\\n// Practice: change a value, run it, and explain the result.':'');return (newLanguageSpecs.find(x=>x[0]===t.id)?.[5]||'// Write a small example').replace(/^\s+/,'')+'\\n// Practice: change one part and observe what happens.'}
+function lessonCode(t,i){
+ const p=webProfiles[t.id]||profileSnippets[t.id]||[];
+ const marker=['python','bash','r','ruby','lua','perl'].includes(t.id)?'#':t.id==='sql'?'--':t.id==='html'?'<!-- practice -->':t.id==='css'?'/* practice */':'//';
+ if(p.length)return p[i%p.length]+(i>=p.length?'\n'+marker+' Practice: change a value, run it, and explain the result.':'');
+ return (newLanguageSpecs.find(x=>x[0]===t.id)?.[5]||'// Write a small example').replace(/^\s+/,'')+'\n'+marker+' Practice: change one part and observe what happens.';
+}
 function sourceFor(t){const spec=newLanguageSpecs.find(x=>x[0]===t.id);if(spec)return [t.name+' official documentation',spec[4]];const map={html:'https://developer.mozilla.org/en-US/docs/Web/HTML',css:'https://developer.mozilla.org/en-US/docs/Web/CSS',javascript:'https://developer.mozilla.org/en-US/docs/Web/JavaScript',python:'https://docs.python.org/3/',react:'https://react.dev/learn',typescript:'https://www.typescriptlang.org/docs/',git:'https://git-scm.com/doc',web:'https://developer.mozilla.org/en-US/docs/Learn_web_development'};return [t.name+' learning documentation',map[t.id]||'https://developer.mozilla.org/']}
 webProfiles.git=['git init','git status','git add index.html','git commit -m "Add my first page"','git branch feature-home','git switch feature-home','git merge feature-home','git log --oneline','git remote -v','git push -u origin main'];
 webProfiles.web=['Browser → request → server → response → page','const data = { name: "Sam", score: 10 };','localStorage.setItem("theme", "dark");','const response = await fetch("/api/items");\nconst items = await response.json();','https://example.com/about','GET /products HTTP/1.1','const params = new URLSearchParams(location.search);','console.log(navigator.userAgent);','if ("serviceWorker" in navigator) { /* register a worker */ }','const formData = new FormData(document.querySelector("form"));'];
@@ -308,7 +313,7 @@ function runHelper(mode){
  if(mode==='generate'){
   if(!prompt){$('#helperResult').innerHTML='<div class="tip">Type what you want to build first.</div>';return}
   const kind=/button/.test(q)?'button':/counter|count|click/.test(q)?'counter':/calculator|add two|math/.test(q)?'calculator':/to.?do|task list/.test(q)?'todo':/loop|repeat/.test(q)?'loop':'function';
-  snippet=helperTemplates[lang]?.[kind]||lessonCode(track,({button:9,counter:19,calculator:4,todo:9,loop:6,function:7})[kind]||1);
+  snippet=helperTemplates[lang]?.[kind]||lessonCode(track,({button:4,counter:2,calculator:4,todo:5,loop:3,function:4})[kind]||1);
   heading='Starter code for: '+prompt;
   body='This is a starting point, not a complete production app. Read each line and adapt the names and values. '+(lang==='html'?'Paste it into an HTML file and open it in a browser.':'Run it with the correct compiler or runtime for '+track.name+'.');
  }else{
