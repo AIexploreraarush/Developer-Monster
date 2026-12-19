@@ -217,7 +217,7 @@ function refreshVoices(){
 }
 function speakLesson(){
  if(!('speechSynthesis' in window)){alert('Speech reading is not supported by this browser. Try a recent version of Chrome or Edge.');return}
- const text=$('#lessonReadContent')?.value||'';if(!text){alert('Open a lesson first.');return}
+ let text=$('#lessonReadContent')?.value||'';if(!text){alert('Open a lesson first.');return}
  window.speechSynthesis.cancel();speechQueue=[];
  const chunks=[];while(text.length>180){let cut=text.lastIndexOf(' ',180);if(cut<80)cut=180;chunks.push(text.slice(0,cut));text=text.slice(cut).trimStart()}if(text)chunks.push(text);
  speechQueue=chunks; speakNext();
