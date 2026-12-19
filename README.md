@@ -1,18 +1,31 @@
 # Developer Monster 👾
 
-A beginner-friendly, searchable coding encyclopedia and learning workspace.
+A beginner-friendly developer learning workspace and searchable coding reference.
 
-## Included
-- Eight learning paths: HTML, CSS, JavaScript, Python, React, TypeScript/TSX, Git & GitHub, and Web & App Basics.
-- 20 bite-sized lesson titles in every path (160 total).
-- Copyable starter code, search, keyboard shortcuts and an offline code helper.
-- Lesson completion tracking and personal notes saved in browser local storage.
-- Responsive layout for desktop and mobile.
+## What's inside
+
+- **8 learning paths:** HTML, CSS, JavaScript, Python, React, TypeScript/TSX, Git & GitHub, and Web & App Basics.
+- **160 lessons:** 20 lessons in each learning path, with guided explanations, examples, practice challenges, common mistakes and personal notes.
+- **Quick reference:** a searchable mini encyclopedia of common coding terms and examples.
+- **Code snippets:** copyable starter examples for everyday development tasks.
+- **Code playground:** experiment with HTML, CSS and JavaScript and see the result in a sandboxed preview.
+- **Keyboard shortcuts:** useful browser and editor shortcuts.
+- **Progress and notes:** saved locally in the browser on the device you use.
+- **Responsive layout:** works on desktop and mobile screens.
 
 ## Run locally
-Open `index.html` in a modern browser. No build tools or server are required.
+
+Download the repository and open `index.html` in a modern browser. No build tools, package installation or sign-in are required.
 
 ## Publish with GitHub Pages
-The workflow in `.github/workflows/pages.yml` deploys the site when changes are pushed to `main`. In the repository, check **Settings → Pages** if GitHub asks you to enable Pages and choose **GitHub Actions** as the build and deployment source.
 
-Your progress and notes are stored in the browser on the device where you use the site. They are not synced between devices. The built-in helper is an offline starter helper, not a live AI service.
+The deployment workflow is in `.github/workflows/pages.yml`.
+
+**One-time repository setup:** open [Settings → Pages](https://github.com/AIexploreraarush/Developer-Monster/settings/pages), choose **GitHub Actions** under **Build and deployment → Source**, and save. Then open [Actions](https://github.com/AIexploreraarush/Developer-Monster/actions), select **Deploy Developer Monster to GitHub Pages**, and run the workflow (or rerun the latest failed run). Later pushes to `main` deploy automatically.
+
+## Privacy and limitations
+
+- No account or sign-in is required.
+- Lesson progress and notes stay in the browser's local storage. They are not synced to other devices.
+- The code playground runs the user's HTML/CSS/JavaScript in a sandboxed preview frame.
+- The built-in code helper is an offline starter guide, **not** a live AI model or ChatGPT connection.
