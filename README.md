@@ -8,7 +8,7 @@ A beginner-friendly developer learning workspace with lessons, copyable code, a 
 - **520 lessons:** 20 lessons per path, covering first steps, values and types, decisions, loops, functions, collections, errors, files, libraries, project organisation, testing and mini-project practice.
 - Each lesson has an explanation, a code example, a practice challenge, common mistakes, personal notes and a link to official documentation.
 - **Read-aloud controls:** use the browser/device speech voices to read the lesson explanation and code. Voice quality and available voices depend on the device and browser.
-- **268+ copyable snippets** across the learning paths.
+- **528 copyable snippets** across the learning paths.
 - **Quick reference**, keyboard shortcuts and a searchable lesson library.
 - **HTML/CSS/JavaScript playground:** try front-end code in a sandboxed preview.
 - **Smart offline code helper:** generate starter examples, get basic concept explanations, explain pasted code and check a few common mistakes. It is a local rule-based helper, not a live AI model and not a full compiler.
